@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Машка, извини</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      overflow: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.28), transparent 24rem),
+        linear-gradient(145deg, #f7b7c6 0%, #c9b7e6 48%, #8ebed7 100%);
+    }
+
+    .card {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 28rem;
+      height: 28rem;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.34;
+    }
+
+    .card::before {
+      left: -12rem;
+      bottom: -14rem;
+      background: #fff8d8;
+    }
+
+    .card::after {
+      right: -10rem;
+      top: -15rem;
+      background: #f6d1df;
+    }
+
+    h1 {
+      margin: 0;
+      padding: 1.25rem;
+      color: #fff;
+      font-size: clamp(3.25rem, 11vw, 8.5rem);
+      line-height: 0.95;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: -0.055em;
+      text-shadow: 0 0.08em 0.24em rgba(87, 54, 103, 0.22);
+      animation: appear 1.4s ease-out both;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(1.5rem) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      h1 {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Машка, извини</h1>
+  </main>
+</body>
+</html>
